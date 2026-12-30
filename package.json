@@ -1,0 +1,16 @@
+{
+  "name": "lifelink",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "LifeLink — Bengaluru Blood Donor & Emergency Network",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./public/styles.css --watch",
+    "build": "npm run build:css",
+    "preview": "npx --yes serve ./public"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

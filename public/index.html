@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeLink — Bengaluru Blood Donor &amp; Emergency Network</title>
+  <meta name="description" content="LifeLink is an interactive relational database prototype for managing blood donors, emergency blood requests, compatibility matching, and donation records across Bengaluru, India." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="antialiased m-0 p-0 min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-2">
+        <!-- Brand -->
+        <button id="brand-home-btn" type="button" class="flex items-center gap-2.5 text-left group cursor-pointer focus:outline-none py-1">
+          <span class="w-8 h-8 rounded-md ll-brown-bg flex items-center justify-center shrink-0 ring-2 ring-[var(--ll-brand)]/40">
+            <svg class="w-4 h-4 text-[var(--ll-brand)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.2C12 2.2 5 9.6 5 14.5C5 18.366 8.134 21.5 12 21.5C15.866 21.5 19 18.366 19 14.5C19 9.6 12 2.2 12 2.2ZM13.5 16.75H10.5V15.25H13.5V16.75ZM12.75 14.25V15.75H11.25V14.25H9.75V12.75H11.25V11.25H12.75V12.75H14.25V14.25H12.75Z"/>
+            </svg>
+          </span>
+          <div>
+            <div class="flex items-baseline gap-2 leading-tight">
+              <span class="ll-serif text-lg font-bold tracking-tight text-[var(--foreground)]">LifeLink</span>
+              <span class="hidden sm:inline text-xs text-[var(--muted-foreground)] font-medium">Bengaluru</span>
+            </div>
+            <p class="text-[11px] text-[var(--muted-foreground)] leading-tight hidden sm:block">Community Blood Registry</p>
+          </div>
+        </button>
+
+        <!-- Primary 3-Interface Navigation -->
+        <nav aria-label="Main interfaces" class="flex items-center gap-4 overflow-x-auto ll-scroll-thin max-w-full">
+          <button id="nav-donor" data-view="donor" type="button" class="ll-btn text-[var(--muted-foreground)] hover:text-[var(--foreground)] !px-1">
+            Donor Portal
+          </button>
+          <button id="nav-request" data-view="request" type="button" class="ll-btn text-[var(--muted-foreground)] hover:text-[var(--foreground)] !px-1">
+            Request Blood
+            <span id="nav-open-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-xs tabular font-semibold ll-pink-soft border">0</span>
+          </button>
+          <button id="nav-admin" data-view="admin" type="button" class="ll-btn text-[var(--muted-foreground)] hover:text-[var(--foreground)] !px-1">
+            <span>Admin Console</span>
+            <span id="nav-admin-lock" class="hidden text-[11px] opacity-75" title="LifeLink Employee access only">🔒</span>
+          </button>
+        </nav>
+
+        <!-- Status & Active Profile Controls -->
+        <div class="flex items-center gap-2.5 text-xs text-[var(--muted-foreground)]">
+          <span class="hidden lg:inline-flex items-center gap-1.5 tabular">
+            <span class="w-1.5 h-1.5 rounded-full ll-bg-brand"></span>
+            <span id="header-db-summary">0 donors · 0 eligible</span>
+          </span>
+          <div id="header-user-area" class="hidden items-center gap-2 pl-2 lg:border-l border-[var(--border)]">
+            <span id="header-user-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border ll-eligible-soft font-semibold max-w-[200px] truncate"></span>
+            <button id="switch-profile-btn" type="button" class="ll-btn ll-btn-secondary !py-1 !px-2.5 !text-xs">
+              Switch Role
+            </button>
+          </div>
+          <span id="header-gate-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border ll-pink-soft font-semibold text-[11px]">
+            Verification Required
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+    <!-- Dynamic Low-Stock Alert Strip -->
+    <div id="shortage-banner" class="hidden rounded-lg border ll-pink-soft px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm"></div>
+
+    <!-- Active Interface Root -->
+    <div id="view-root" class="ll-animate-in"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border)] bg-[var(--card)]/70 mt-8 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span><strong class="text-[var(--foreground)] font-semibold">Governance Notice:</strong> LifeLink Prototype · Synthetic Bengaluru data persisted in browser storage. Final clinical screening remains with authorized medical teams.</span>
+      <div class="flex items-center gap-4">
+        <button id="footer-compat-btn" type="button" class="underline hover:text-[var(--foreground)] cursor-pointer">ABO/Rh Compatibility Chart</button>
+        <span class="font-medium text-[var(--foreground)]">Helpline (IN): 104 / 108</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-[#250f06]/55 backdrop-blur-[2px]">
+    <div id="modal-panel" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto ll-scroll-thin rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-2xl"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

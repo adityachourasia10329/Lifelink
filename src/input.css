@@ -1,0 +1,289 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LifeLink Palette:
+   - Whitewash (background): #EBE7E2 (elevated card #F7F4F0, inset #E2DCD5)
+   - Espresso Brown (replaces Olive Green): #38180A
+   - Bougainvillea Pink (signature accent): #D8389A (AA button #C42886, AA text #9E1C6B)
+   - Harmonized Cocoa & Dusty Plum-Brown for secondary/info states (zero green)
+*/
+:root {
+  --ll-bg: #ebe7e2;
+  --ll-surface: #f7f4f0;
+  --ll-surface-alt: #e2dcd5;
+  --ll-border: #d2c8be;
+  --ll-border-strong: #b8aba0;
+
+  --ll-ink: #38180a;
+  --ll-ink-hover: #250f06;
+  --ll-muted: #624234;
+
+  --ll-brown: #38180a;
+  --ll-brown-hover: #250f06;
+  --ll-brown-text: #38180a;
+  --ll-brown-soft: rgba(56, 24, 10, 0.08);
+  --ll-brown-border: rgba(56, 24, 10, 0.24);
+
+  --ll-brand: #d8389a;
+  --ll-brand-btn: #c42886;
+  --ll-brand-hover: #a81f72;
+  --ll-brand-text: #9e1c6b;
+  --ll-brand-soft: rgba(216, 56, 154, 0.11);
+  --ll-brand-border: rgba(216, 56, 154, 0.34);
+
+  --ll-cocoa: #8e4c2e;
+  --ll-cocoa-text: #73391e;
+  --ll-cocoa-soft: rgba(142, 76, 46, 0.12);
+  --ll-cocoa-border: rgba(142, 76, 46, 0.30);
+
+  --ll-plum: #6d3856;
+  --ll-plum-text: #5d2e49;
+  --ll-plum-soft: rgba(109, 56, 86, 0.10);
+  --ll-plum-border: rgba(109, 56, 86, 0.28);
+
+  --background: var(--ll-bg);
+  --card: var(--ll-surface);
+  --border: var(--ll-border);
+  --foreground: var(--ll-ink);
+  --muted-foreground: var(--ll-muted);
+  --link: var(--ll-plum-text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--ll-bg);
+  color: var(--ll-ink);
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+}
+
+::selection {
+  background-color: var(--ll-brand);
+  color: #f7f4f0;
+}
+
+.ll-serif,
+h1 {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  letter-spacing: -0.015em;
+  color: var(--ll-ink);
+}
+
+/* Primary & Secondary Solid Actions */
+.ll-pink-bg {
+  background-color: var(--ll-brand-btn);
+  color: #f7f4f0;
+}
+.ll-pink-bg:hover {
+  background-color: var(--ll-brand-hover);
+}
+
+.ll-brown-bg {
+  background-color: var(--ll-brown);
+  color: #f7f4f0;
+}
+.ll-brown-bg:hover {
+  background-color: var(--ll-brown-hover);
+}
+
+/* Semantic Status Pills (Whitewash / Espresso Brown / Bougainvillea Pink / Cocoa / Plum) */
+.ll-pink-soft {
+  background-color: var(--ll-brand-soft);
+  border-color: var(--ll-brand-border);
+  color: var(--ll-brand-text);
+}
+.ll-eligible-soft {
+  background-color: var(--ll-brown-soft);
+  border-color: var(--ll-brown-border);
+  color: var(--ll-brown-text);
+}
+.ll-warn-soft {
+  background-color: var(--ll-cocoa-soft);
+  border-color: var(--ll-cocoa-border);
+  color: var(--ll-cocoa-text);
+}
+.ll-info-soft {
+  background-color: var(--ll-plum-soft);
+  border-color: var(--ll-plum-border);
+  color: var(--ll-plum-text);
+}
+.ll-neutral-soft {
+  background-color: var(--ll-surface-alt);
+  border-color: var(--ll-border);
+  color: var(--ll-muted);
+}
+
+/* Inline Metric & Accent Helpers */
+.ll-text-eligible { color: var(--ll-brown-text); }
+.ll-text-cocoa { color: var(--ll-cocoa-text); }
+.ll-text-brand { color: var(--ll-brand-text); }
+.ll-text-plum { color: var(--ll-plum-text); }
+.ll-bg-eligible { background-color: var(--ll-brown); }
+.ll-bg-cocoa { background-color: var(--ll-cocoa); }
+.ll-bg-brand { background-color: var(--ll-brand); }
+.ll-border-brand { border-color: var(--ll-brand) !important; }
+.ll-border-brown { border-color: var(--ll-brown) !important; }
+
+/* Decorative Bougainvillea Accent Bar */
+.ll-accent-top {
+  border-top: 3px solid var(--ll-brand);
+}
+
+/* Inputs & Controls */
+.ll-input {
+  width: 100%;
+  background-color: var(--ll-surface);
+  color: var(--ll-ink);
+  border: 1px solid var(--ll-border-strong);
+  border-radius: 0.45rem;
+  padding: 0.56rem 0.78rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+.ll-input:focus {
+  border-color: var(--ll-brand);
+  box-shadow: 0 0 0 3px var(--ll-brand-soft);
+}
+.ll-input::placeholder {
+  color: var(--ll-muted);
+  opacity: 0.65;
+}
+
+.ll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.42rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ll-btn:active {
+  transform: translateY(1px);
+}
+.ll-btn-secondary {
+  background-color: var(--ll-surface);
+  color: var(--ll-ink);
+  border: 1px solid var(--ll-border-strong);
+}
+.ll-btn-secondary:hover {
+  background-color: var(--ll-surface-alt);
+  border-color: var(--ll-ink);
+}
+.ll-btn-ghost {
+  background: transparent;
+  color: var(--ll-muted);
+  border: 1px solid transparent;
+}
+.ll-btn-ghost:hover {
+  color: var(--ll-ink);
+  background-color: var(--ll-surface-alt);
+}
+
+/* Pseudo-Login Option Pills (PulseLink interaction model in LifeLink palette) */
+.ll-choice-pill {
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid var(--ll-border-strong);
+  background-color: var(--ll-bg);
+  color: var(--ll-muted);
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+.ll-choice-pill:hover {
+  border-color: var(--ll-ink);
+  color: var(--ll-ink);
+  background-color: var(--ll-surface-alt);
+}
+.ll-choice-pill-active {
+  background-color: var(--ll-brown);
+  color: #f7f4f0;
+  font-weight: 700;
+  border: 2px solid var(--ll-brand);
+  box-shadow: 0 4px 12px rgba(56, 24, 10, 0.22), 0 0 0 2px var(--ll-brand-soft);
+  transform: scale(1.02);
+}
+.ll-choice-pill-active:hover {
+  background-color: var(--ll-brown-hover);
+  color: #f7f4f0;
+}
+
+/* Editorial Hairline Active Tab */
+.ll-tab-active {
+  background-color: transparent !important;
+  color: var(--ll-ink) !important;
+  border-color: transparent !important;
+  border-bottom: 2px solid var(--ll-brand) !important;
+  border-radius: 0 !important;
+}
+header nav button {
+  border-radius: 0 !important;
+  border-bottom: 2px solid transparent;
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+}
+
+/* Subtle Hero Editorial Surface */
+.ll-hero-surface {
+  background: linear-gradient(125deg, #f7f4f0 0%, #f7f4f0 74%, rgba(216, 56, 154, 0.08) 100%);
+}
+
+/* Donor Card Gradient (Espresso Brown + Bougainvillea Pink accent) */
+.ll-donor-card-head {
+  background: linear-gradient(135deg, #38180a 0%, #4b1d14 60%, #9e1c6b 100%);
+  color: #f7f4f0;
+}
+
+/* Subtle hover & checkbox accent */
+input[type="checkbox"] {
+  accent-color: var(--ll-brand-btn);
+}
+[data-cond]:hover {
+  border-color: var(--ll-brand) !important;
+}
+
+.ll-scroll-thin::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.ll-scroll-thin::-webkit-scrollbar-thumb {
+  background-color: var(--ll-border-strong);
+  border-radius: 999px;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ll-animate-in {
+  animation: fadeSlide 180ms ease-out;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  #donor-card-printable, #donor-card-printable * { visibility: visible !important; }
+  #donor-card-printable {
+    position: fixed;
+    inset: 24px auto auto 24px;
+    width: 420px;
+    box-shadow: none !important;
+  }
+}
