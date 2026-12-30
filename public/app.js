@@ -22,11 +22,11 @@
     'AB+': ['AB+', 'AB-', 'A+', 'A-', 'B+', 'B-', 'O+', 'O-']
   };
 
-  // Pseudo-login options: strictly Patient / LifeLink Employee / Donor per request
+  // Pseudo-login options: strictly Patient / Patient's family, LifeLink Employee, or Donor
   const ROLE_OPTIONS = [
-    { id: 'patient',  label: 'a) Patient',            short: 'Patient' },
-    { id: 'employee', label: 'b) LifeLink Employee',  short: 'LifeLink Employee' },
-    { id: 'donor',    label: 'c) Donor',              short: 'Donor' }
+    { id: 'patient',  label: "a) Patient / Patient's family", short: "Patient / Family" },
+    { id: 'employee', label: 'b) LifeLink Employee',          short: 'LifeLink Employee' },
+    { id: 'donor',    label: 'c) Donor',                      short: 'Donor' }
   ];
 
   // Exact same "What brings you..." options as PulseLink
@@ -362,7 +362,7 @@
     if (roleId === 'patient') {
       return {
         defaultView: 'request',
-        title: 'Patient Support Console (Request Blood & Match Donors)',
+        title: "Patient / Family Support Console (Request Portal)",
         allowed: [
           'Post Hospital Blood Requests & Copy Appeals',
           'Live Compatible Donor Matcher (ABO/Rh + Locality)',
@@ -398,6 +398,13 @@
       ],
       restricted: []
     };
+  }
+
+  function getGateSubmitLabel(roleId) {
+    if (roleId === 'donor') return 'Continue to Donor Portal';
+    if (roleId === 'patient') return 'Continue to Request Portal';
+    if (roleId === 'employee') return 'Submit Details & Enter Waiting Area';
+    return 'Submit Details & Continue';
   }
 
   function computeEligibility(donor) {
@@ -711,8 +718,8 @@
     const badge = document.getElementById('nav-open-badge');
     badge.textContent = String(openCnt);
     badge.className = openCnt > 0
-      ? 'ml-0.5 px-1.5 py-0.2 rounded-full text-xs tabular font-semibold ll-pink-soft border'
-      : 'ml-0.5 px-1.5 py-0.2 rounded-full text-xs tabular font-semibold ll-neutral-soft border';
+      ? 'ml-0.5 px-1.5 py-0.2 rounded text-xs tabular font-semibold ll-pink-soft border'
+      : 'ml-0.5 px-1.5 py-0.2 rounded text-xs tabular font-semibold ll-neutral-soft border';
 
     const eligibleTotal = db.donors.filter(d => computeEligibility(d).eligible).length;
     document.getElementById('header-db-summary').textContent = `${db.donors.length} donors · ${eligibleTotal} eligible`;
@@ -965,7 +972,7 @@
             <div class="pt-3">
               <button type="submit" class="w-full ll-btn ll-pink-bg !py-3.5 !rounded-xl !text-sm font-bold tracking-wider uppercase shadow-lg group">
                 ${iconSvg('shield', 'w-4 h-4')}
-                <span>Submit Details &amp; Enter Waiting Area</span>
+                <span id="gate-submit-label">${esc(getGateSubmitLabel(draft.userCategory))}</span>
                 <span class="transition-transform group-hover:translate-x-1">${iconSvg('arrowRight', 'w-4 h-4')}</span>
               </button>
               <p class="text-[11px] text-center text-[var(--muted-foreground)] mt-2.5">
@@ -999,6 +1006,8 @@
           b.setAttribute('aria-pressed', String(active));
           b.className = `ll-choice-pill ${active ? 'll-choice-pill-active' : ''}`;
         });
+        const submitLabel = document.getElementById('gate-submit-label');
+        if (submitLabel) submitLabel.textContent = getGateSubmitLabel(state.intakeDraft.userCategory);
       });
     });
 
@@ -1044,11 +1053,11 @@
       });
     });
 
-    // Form submit -> Waiting Area
+    // Form submit: Donors go directly to Donor Portal, Patients/Families directly to Request Portal, Employees to Waiting Area
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!state.intakeDraft.userCategory) {
-        state.gateFormError = 'Please select an option under "Are you?" (Patient, LifeLink Employee, or Donor).';
+        state.gateFormError = "Please select an option under \"Are you?\" (Patient / Patient's family, LifeLink Employee, or Donor).";
         renderPseudoLoginGate(root);
         return;
       }
@@ -1073,6 +1082,30 @@
       state.gateGuardError = '';
       state.gateFormError = '';
       saveDevicePreset(submission);
+
+      if (submission.userCategory === 'donor') {
+        state.session = { ...submission };
+        saveActiveSession(state.session);
+        state.gateStatus = 'approved';
+        state.view = 'donor';
+        state.donorSubTab = 'register';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(`Welcome, ${submission.fullName} — opened Donor Portal`, 'success');
+        return;
+      }
+
+      if (submission.userCategory === 'patient') {
+        state.session = { ...submission };
+        saveActiveSession(state.session);
+        state.gateStatus = 'approved';
+        state.view = 'request';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast(`Welcome, ${submission.fullName} — opened Request Blood Portal`, 'success');
+        return;
+      }
+
       state.gateStatus = 'waiting';
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1226,7 +1259,7 @@
     root.innerHTML = `
       <div class="space-y-5">
         <!-- Hero Header -->
-        <section class="rounded-xl border border-[var(--border)] ll-hero-surface ll-accent-top p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <section class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="space-y-1.5 max-w-2xl">
             <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Donor Portal — Give Blood in Bengaluru</h1>
             <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
@@ -1706,7 +1739,7 @@
     root.innerHTML = `
       <div class="space-y-5">
         <!-- Header -->
-        <section class="rounded-xl border border-[var(--border)] ll-hero-surface ll-accent-top p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <section class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="space-y-1.5 max-w-2xl">
             <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Request Blood &amp; Match Donors</h1>
             <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
@@ -1936,7 +1969,7 @@
     root.innerHTML = `
       <div class="space-y-5">
         <!-- Admin Header -->
-        <section class="rounded-xl border border-[var(--border)] ll-hero-surface ll-accent-top p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <section class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
             <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Admin Console &amp; Database Manager</h1>
             <p class="text-sm text-[var(--muted-foreground)]">Insert, modify, delete, and inspect all relational tables, eligibility states, donation logs, and SQL backups.</p>

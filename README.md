@@ -16,7 +16,7 @@ LifeLink is an interactive relational database prototype and emergency blood coo
 
 Before entering the LifeLink workspace, users complete the same intake flow structure as PulseLink:
 
-1. **Are you?** — `a) Patient`, `b) LifeLink Employee`, `c) Donor`
+1. **Are you?** — `a) Patient / Patient's family`, `b) LifeLink Employee`, `c) Donor`
 2. **Full Name**
 3. **Contact Number (WhatsApp number is preferable)**
 4. **Corporate / Business Email ID**
@@ -28,9 +28,9 @@ Profiles submitted on a device are saved locally under `lifelink_device_saved_pr
 
 ### Role Designation
 
-- **Patient** → Routes to **Request Blood & Match Donors** (Admin Console restricted)
-- **Donor** → Routes to **Donor Portal** (can also respond in Request Blood; Admin Console restricted)
-- **LifeLink Employee** → Full access to **Donor Portal**, **Request Blood**, and **Admin Console & Database Manager**
+- **Patient / Patient's family** → Directed immediately to **Request Blood & Match Donors** (Admin Console restricted)
+- **Donor** → Directed immediately to **Donor Portal** (can also respond in Request Blood; Admin Console restricted)
+- **LifeLink Employee** → Proceeds through the Clearance Waiting Area to **Admin Console & Database Manager** with full access to all 3 consoles
 
 ## Project Structure
 

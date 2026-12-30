@@ -11,7 +11,7 @@
 <body class="antialiased m-0 p-0 min-h-screen flex flex-col">
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-sm">
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="flex flex-wrap items-center justify-between gap-3 py-2">
         <!-- Brand -->
@@ -37,7 +37,7 @@
           </button>
           <button id="nav-request" data-view="request" type="button" class="ll-btn text-[var(--muted-foreground)] hover:text-[var(--foreground)] !px-1">
             Request Blood
-            <span id="nav-open-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full text-xs tabular font-semibold ll-pink-soft border">0</span>
+            <span id="nav-open-badge" class="ml-0.5 px-1.5 py-0.2 rounded text-xs tabular font-semibold ll-pink-soft border">0</span>
           </button>
           <button id="nav-admin" data-view="admin" type="button" class="ll-btn text-[var(--muted-foreground)] hover:text-[var(--foreground)] !px-1">
             <span>Admin Console</span>
@@ -75,12 +75,12 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-[var(--border)] bg-[var(--card)]/70 mt-8 py-4">
+  <footer class="border-t border-[var(--border)] mt-8 py-4">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-      <span><strong class="text-[var(--foreground)] font-semibold">Governance Notice:</strong> LifeLink Prototype · Synthetic Bengaluru data persisted in browser storage. Final clinical screening remains with authorized medical teams.</span>
+      <span>LifeLink · Bengaluru &amp; surrounding districts · Relational DB prototype (5 tables, persisted in browser storage)</span>
       <div class="flex items-center gap-4">
         <button id="footer-compat-btn" type="button" class="underline hover:text-[var(--foreground)] cursor-pointer">ABO/Rh Compatibility Chart</button>
-        <span class="font-medium text-[var(--foreground)]">Helpline (IN): 104 / 108</span>
+        <span>Emergency Helpline (IN): 104 / 108</span>
       </div>
     </div>
   </footer>
